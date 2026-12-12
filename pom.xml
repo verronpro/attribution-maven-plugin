@@ -8,7 +8,7 @@
     <name>Attribution Maven Plugin</name>
     <groupId>pro.verron.maven</groupId>
     <artifactId>attribution-maven-plugin</artifactId>
-    <version>1.0.0</version>
+    <version>1.1.0-SNAPSHOT</version>
     <packaging>maven-plugin</packaging>
     <description>Maven plugin that bootstraps, checks and applies Javadoc author/since attributions.</description>
     <url>https://verron.pro</url>
@@ -17,7 +17,7 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.report.outputEncoding>UTF-8</project.report.outputEncoding>
-        <project.build.outputTimestamp>2026-12-12T04:53:07Z</project.build.outputTimestamp>
+        <project.build.outputTimestamp>2026-12-12T05:02:48Z</project.build.outputTimestamp>
         <maven.compiler.release>25</maven.compiler.release>
 
         <maven.version>3.9.11</maven.version>
