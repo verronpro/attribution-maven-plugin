@@ -1,0 +1,84 @@
+= Attribution Maven Plugin
+
+A Java-only Maven plugin that bootstraps, checks and applies Javadoc
+`@author` and `@since` attributions from a version-controlled XML registry.
+
+== Goals
+
+* `attribution:bootstrap` — scan configured source directories and create the
+  registry from the attributions currently present in Javadoc.
+* `attribution:check` — fail the build when Javadoc attributions drift from the
+  registry. Suitable for CI.
+* `attribution:apply` — rewrite Javadoc attributions to match the registry.
+
+== Registry format
+
+By default the registry is `${project.basedir}/attribution.xml`:
+
+[source,xml]
+----
+<attribution>
+  <entry key="pro.verron.example.Sample">
+    <author>Joseph Verron</author>
+    <author>Tom Hombergs</author>
+    <since>1.0.0</since>
+    <lineage>src/main/java/legacy/Sample.java</lineage>
+  </entry>
+</attribution>
+----
+
+The `key` is the fully qualified binary name. Nested types use `$`, for example
+`pro.verron.example.Outer$Inner`. `lineage` entries are informational and let a
+human record the reconstructed move history from `git log`.
+
+== Configuration
+
+[source,xml]
+----
+<plugin>
+  <groupId>pro.verron.maven</groupId>
+  <artifactId>attribution-maven-plugin</artifactId>
+  <version>1.0.0</version>
+  <configuration>
+    <registry>${project.basedir}/attribution.xml</registry>
+    <sourceDirectories>
+      <sourceDirectory>${project.basedir}/engine/src/main/java</sourceDirectory>
+      <sourceDirectory>${project.basedir}/officestamper-docx4j-sources/src/main/java</sourceDirectory>
+    </sourceDirectories>
+    <failOnDrift>true</failOnDrift>
+  </configuration>
+  <executions>
+    <execution>
+      <goals>
+        <goal>check</goal>
+      </goals>
+    </execution>
+  </executions>
+</plugin>
+----
+
+When `sourceDirectories` is omitted, the plugin uses Maven's compile source
+roots and falls back to `${project.basedir}/src/main/java`.
+
+== Usage
+
+[source,shell]
+----
+mvn attribution:bootstrap
+mvn attribution:check
+mvn attribution:apply
+----
+
+The plugin supports both Markdown-style `/// @author ...` Javadoc and classic
+`/**
+ * @author ...
+ */` blocks. It rewrites only `@author` and `@since` lines; all other
+documentation text is preserved.
+
+== Why a registry?
+
+Git history can reconstruct file moves, but it cannot reconstruct authorship
+that was imported or squashed before the current repository, nor the semantic
+meaning of `@since` (API introduction versus file creation). The registry keeps
+those curated facts explicit and reviewable while the plugin makes them
+mechanically enforceable.
