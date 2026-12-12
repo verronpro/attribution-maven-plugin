@@ -8,7 +8,7 @@
     <name>Attribution Maven Plugin</name>
     <groupId>pro.verron.maven</groupId>
     <artifactId>attribution-maven-plugin</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.0-SNAPSHOT</version>
     <packaging>maven-plugin</packaging>
     <description>Maven plugin that bootstraps, checks and applies Javadoc author/since attributions.</description>
     <url>https://verron.pro</url>
@@ -158,6 +158,10 @@
                         <version>${maven-gpg-plugin.version}</version>
                         <configuration>
                             <bestPractices>true</bestPractices>
+                            <gpgArguments>
+                                <arg>--pinentry-mode</arg>
+                                <arg>loopback</arg>
+                            </gpgArguments>
                         </configuration>
                         <executions>
                             <execution>
